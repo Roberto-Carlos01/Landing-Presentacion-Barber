@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Barber Club | Portafolio Backend — Roberto Carlos Mamani Quispe</title>
+  <meta
+    name="description"
+    content="Portafolio académico y presentación técnica del Sistema de Gestión Integral Royal Barber Club. Desarrollado por Roberto Carlos Mamani Quispe para la materia Desarrollo Web Backend (Lic. Felipez)."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       NAVBAR GLASSMORPHISM
+       ===================================================================== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-royal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#hero">
+        <span class="brand-mark">
+          <i class="bi bi-scissors"></i>
+        </span>
+        <div class="d-flex flex-column lh-1">
+          <span class="fw-bold text-white fs-6 font-display">Royal Barber Club</span>
+          <small class="text-gold font-mono-code" style="font-size: 0.7rem;">BACKEND PORTFOLIO · v1.3</small>
+        </div>
+      </a>
+
+      <button
+        class="navbar-toggler border-0 text-white shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Alternar navegación"
+      >
+        <i class="bi bi-list fs-3"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-1 my-3 my-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="#enlaces">Enlaces Cloud</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#portafolio">Datos Universitarios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#presentacion">Presentación</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#detalle-tecnico">Detalle Técnico</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button
+            type="button"
+            class="btn btn-sm btn-glass-modern px-3 py-2"
+            data-bs-toggle="modal"
+            data-bs-target="#modalConfigEnlaces"
+          >
+            <i class="bi bi-sliders2 text-gold"></i>
+            <span>Configurar URLs</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-gold-modern px-3 py-2"
+            data-bs-toggle="modal"
+            data-bs-target="#modalDefensaTecnica"
+          >
+            <i class="bi bi-cpu-fill"></i>
+            <span>Resumen Defensa</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       HERO FULLSCREEN CON FONDO GRANDE Y ANIMACIÓN
+       ===================================================================== -->
+  <header id="hero" class="hero-section">
+    <div class="hero-bg-layer">
+      <img
+        src="assets/img/hero-barber.jpg"
+        alt="Interior moderno y lujoso de Royal Barber Club"
+        class="hero-bg-image"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Sistema Web Multi-Sucursal · Portafolio Backend</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="text-gradient-gold font-serif-accent">Royal Barber Club</span>
+            <br />
+            Reservas, Gestión &amp;
+            <span class="text-white">Ingeniería Backend</span>
+          </h1>
+
+          <p class="hero-lead mb-4">
+            Plataforma integral de reservas en tiempo real, pagos QR dinámicos, inventario FIFO,
+            comisiones y modo offline para las sucursales <strong>Senkata</strong> y
+            <strong>Villa Adela</strong>. Desarrollado por
+            <strong class="text-gold">Roberto Carlos Mamani Quispe</strong> para la materia
+            <strong>Desarrollo Web Backend</strong> (Docente: <strong>Lic. Felipez</strong>).
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#enlaces" class="btn-gold-modern">
+              <i class="bi bi-rocket-takeoff-fill"></i>
+              <span>Ver Enlaces de Despliegue</span>
+            </a>
+            <a href="#detalle-tecnico" class="btn-glass-modern">
+              <i class="bi bi-diagram-3-fill text-gold"></i>
+              <span>Arquitectura Técnica</span>
+            </a>
+            <button
+              type="button"
+              class="btn-glass-modern"
+              data-bs-toggle="modal"
+              data-bs-target="#modalDefensaTecnica"
+            >
+              <i class="bi bi-journal-code text-gold"></i>
+              <span>Guía de Defensa</span>
+            </button>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 pt-2 text-secondary-custom small">
+            <span><i class="bi bi-check2-circle text-gold me-1"></i>Monolito Modular NestJS</span>
+            <span><i class="bi bi-check2-circle text-gold me-1"></i>PostgreSQL ACID + TypeORM</span>
+            <span><i class="bi bi-check2-circle text-gold me-1"></i>WebSockets Socket.IO</span>
+            <span><i class="bi bi-check2-circle text-gold me-1"></i>Docker &amp; Kubernetes</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-glass-panel">
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+              <div>
+                <span class="font-mono-code text-gold small d-block">SYSTEM TELEMETRY</span>
+                <h2 class="h5 mb-0 fw-bold text-white">Núcleo del Sistema v1.3</h2>
+              </div>
+              <span class="badge rounded-pill text-bg-dark border border-warning border-opacity-50 text-gold px-3 py-2 font-mono-code">
+                TZ: America/La_Paz
+              </span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div class="metric-chip">
+                  <div class="metric-value" data-counter="21">21</div>
+                  <div class="small text-secondary-custom">Módulos NestJS</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-chip">
+                  <div class="metric-value" data-counter="35">35</div>
+                  <div class="small text-secondary-custom">Entidades TypeORM</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-chip">
+                  <div class="metric-value" data-counter="2">2</div>
+                  <div class="small text-secondary-custom">Sucursales Activas</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-chip">
+                  <div class="metric-value" data-counter="5">5</div>
+                  <div class="small text-secondary-custom">Tareas @Cron Activas</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-3 bg-black bg-opacity-50 border border-secondary border-opacity-25">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small fw-semibold text-white">
+                  <i class="bi bi-mortarboard-fill text-gold me-2"></i>Autor &amp; Cátedra
+                </span>
+                <span class="font-mono-code small text-emerald-400" style="color: var(--emerald-400);">6 May 2026</span>
+              </div>
+              <div class="small text-secondary-custom">
+                <div><strong class="text-white">Estudiante:</strong> Roberto Carlos Mamani Quispe</div>
+                <div><strong class="text-white">Materia:</strong> Desarrollo Web Backend · <strong class="text-white">Docente:</strong> Lic. Felipez</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#enlaces" class="scroll-cue">
+      <span class="scroll-mouse"></span>
+      <span>Enlaces y Proyecto</span>
+    </a>
+  </header>
+
+  <!-- =====================================================================
+       ENLACES PRINCIPALES (PRIMERA VISTA INMEDIATA DESPUÉS DEL FONDO GRANDE)
+       ===================================================================== -->
+  <section id="enlaces" class="links-dock-section section-offset">
+    <div class="container">
+      <div class="links-dock-wrapper reveal-up">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+          <div>
+            <span class="section-kicker mb-1">
+              <i class="bi bi-link-45deg fs-5"></i> Accesos Directos del Proyecto
+            </span>
+            <h2 class="h4 fw-bold mb-1 text-white">
+              Repositorio GitHub &amp; Ecosistema Cloud Desplegado
+            </h2>
+            <p class="text-secondary-custom small mb-0">
+              Acceso inmediato al código fuente y a la arquitectura productiva distribuida en
+              <strong>Vercel + Render + Neon</strong>.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a
+              href="#"
+              class="btn btn-sm btn-glass-modern px-3 py-2"
+              data-link-key="swagger"
+            >
+              <i class="bi bi-file-earmark-code text-gold"></i>
+              <span>Swagger /api/docs</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn-sm btn-gold-modern px-3 py-2"
+              data-bs-toggle="modal"
+              data-bs-target="#modalConfigEnlaces"
+            >
+              <i class="bi bi-pencil-square"></i>
+              <span>Editar / Verificar URLs</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!-- GitHub -->
+          <div class="col-md-6 col-xl-3">
+            <a href="#" class="deploy-link-card" data-link-key="github">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="deploy-icon-box icon-github">
+                    <i class="bi bi-github"></i>
+                  </span>
+                  <span class="badge rounded-pill bg-secondary bg-opacity-25 text-light border border-secondary border-opacity-25 font-mono-code">
+                    Git Repo
+                  </span>
+                </div>
+                <h3 class="h5 fw-bold mb-1">Repositorio GitHub</h3>
+                <p class="small text-secondary-custom mb-3">
+                  Código completo: Backend NestJS (21 módulos), Frontend React + Vite, Dockerfiles y manifiestos Kubernetes.
+                </p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                <span class="font-mono-code small text-gold text-truncate me-2" data-link-label="github">
+                  github.com/tu-usuario/...
+                </span>
+                <i class="bi bi-arrow-up-right-circle-fill fs-5 text-gold"></i>
+              </div>
+            </a>
+          </div>
+
+          <!-- Vercel -->
+          <div class="col-md-6 col-xl-3">
+            <a href="#" class="deploy-link-card" data-link-key="vercel">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="deploy-icon-box icon-vercel">
+                    <i class="bi bi-triangle-fill"></i>
+                  </span>
+                  <span class="badge rounded-pill bg-light bg-opacity-10 text-light border border-light border-opacity-25 font-mono-code">
+                    Frontend Edge
+                  </span>
+                </div>
+                <h3 class="h5 fw-bold mb-1">Despliegue en Vercel</h3>
+                <p class="small text-secondary-custom mb-3">
+                  SPA React + Vite, Portal de Clientes, Panel Administrativo por roles, Recharts y PWA Offline con Dexie.
+                </p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                <span class="font-mono-code small text-gold text-truncate me-2" data-link-label="vercel">
+                  royal-barber-club.vercel.app
+                </span>
+                <i class="bi bi-arrow-up-right-circle-fill fs-5 text-gold"></i>
+              </div>
+            </a>
+          </div>
+
+          <!-- Render -->
+          <div class="col-md-6 col-xl-3">
+            <a href="#" class="deploy-link-card" data-link-key="render">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="deploy-icon-box icon-render">
+                    <i class="bi bi-hdd-network-fill"></i>
+                  </span>
+                  <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25 font-mono-code">
+                    Backend REST + WS
+                  </span>
+                </div>
+                <h3 class="h5 fw-bold mb-1">API Backend en Render</h3>
+                <p class="small text-secondary-custom mb-3">
+                  Servidor NestJS en producción bajo <code class="text-info">/api/v1</code>, Socket.IO <code class="text-info">/agenda</code>, JWT + Refresh y PDFKit.
+                </p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                <span class="font-mono-code small text-gold text-truncate me-2" data-link-label="render">
+                  royal-barber-api.onrender.com
+                </span>
+                <i class="bi bi-arrow-up-right-circle-fill fs-5 text-gold"></i>
+              </div>
+            </a>
+          </div>
+
+          <!-- Neon -->
+          <div class="col-md-6 col-xl-3">
+            <a href="#" class="deploy-link-card" data-link-key="neon">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="deploy-icon-box icon-neon">
+                    <i class="bi bi-database-fill-check"></i>
+                  </span>
+                  <span class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 font-mono-code">
+                    PostgreSQL Cloud
+                  </span>
+                </div>
+                <h3 class="h5 fw-bold mb-1">Base de Datos Neon</h3>
+                <p class="small text-secondary-custom mb-3">
+                  PostgreSQL Serverless con 35 entidades TypeORM, transacciones ACID, <code class="text-success">pg_advisory_xact_lock</code> y migraciones.
+                </p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                <span class="font-mono-code small text-gold text-truncate me-2" data-link-label="neon">
+                  console.neon.tech
+                </span>
+                <i class="bi bi-arrow-up-right-circle-fill fs-5 text-gold"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cloud Data Flow Strip -->
+        <div class="cloud-flow-strip">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="small text-secondary-custom me-1">Flujo Cloud:</span>
+            <span class="flow-node"><i class="bi bi-triangle-fill text-white"></i> Vercel (React SPA + Dexie)</span>
+            <i class="bi bi-arrow-right text-gold"></i>
+            <span class="flow-node"><i class="bi bi-hdd-network text-info"></i> Render (NestJS + Socket.IO)</span>
+            <i class="bi bi-arrow-right text-gold"></i>
+            <span class="flow-node"><i class="bi bi-database-check text-success"></i> Neon (PostgreSQL 35 tablas)</span>
+          </div>
+          <div class="small font-mono-code text-secondary-custom">
+            <span id="linksStatusBadge" class="badge text-bg-dark border border-warning border-opacity-50 text-gold">
+              Modo Plantilla · Clic en cualquier enlace para personalizar o abrir
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- =====================================================================
+       SECCIÓN 1: PORTAFOLIO & DATOS UNIVERSITARIOS
+       ===================================================================== -->
+  <section id="portafolio" class="section-padded section-offset">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5 reveal-up">
+          <span class="section-kicker">
+            <i class="bi bi-person-workspace"></i> Portafolio Académico
+          </span>
+          <h2 class="section-title">
+            Datos Universitarios &amp; <span class="text-gradient-gold">Perfil del Autor</span>
+          </h2>
+          <p class="text-secondary-custom mb-4">
+            Este sistema fue diseñado, modelado e implementado como proyecto integral para demostrar
+            el dominio de arquitectura backend empresarial, seguridad de APIs, control de concurrencia
+            transaccional, comunicación en tiempo real e infraestructura contenerizada.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">NestJS + TypeScript</span>
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">PostgreSQL + TypeORM</span>
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">Socket.IO</span>
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">JWT + Refresh HttpOnly</span>
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">Docker + Kubernetes</span>
+            <span class="badge rounded-pill px-3 py-2 bg-dark border border-secondary border-opacity-50">React + Vite + PWA</span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btnCopiarFicha"
+              class="btn-glass-modern py-2 px-3"
+            >
+              <i class="bi bi-clipboard2-check text-gold"></i>
+              <span>Copiar Ficha Académica</span>
+            </button>
+            <button
+              type="button"
+              class="btn-gold-modern py-2 px-3"
+              data-bs-toggle="modal"
+              data-bs-target="#modalKubernetes"
+            >
+              <i class="bi bi-boxes"></i>
+              <span>Ver Infraestructura K8s</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-up">
+          <div class="royal-card-gold p-4 p-md-5">
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4 mb-4 pb-4 border-bottom border-secondary border-opacity-25">
+              <div class="monogram-crest flex-shrink-0">
+                RCMQ
+              </div>
+              <div>
+                <span class="font-mono-code text-gold small d-block mb-1">AUTOR DEL PROYECTO</span>
+                <h3 class="h3 fw-bold text-white mb-1" id="autorNombreDisplay">
+                  Roberto Carlos Mamani Quispe
+                </h3>
+                <p class="text-secondary-custom mb-0">
+                  Desarrollador Full-Stack con enfoque en Arquitectura Backend, Seguridad de Datos y Sistemas Transaccionales.
+                </p>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-book-half text-gold me-1"></i> Materia</div>
+                  <div class="academic-value" id="autorMateriaDisplay">Desarrollo Web Backend</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-person-check-fill text-gold me-1"></i> Docente Titular</div>
+                  <div class="academic-value" id="autorDocenteDisplay">Lic. Felipez</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-layers-fill text-gold me-1"></i> Proyecto Presentado</div>
+                  <div class="academic-value">Sistema Integral – Royal Barber Club</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-calendar-event text-gold me-1"></i> Versión &amp; Fecha</div>
+                  <div class="academic-value">Versión 1.3 · 6 de mayo de 2026</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-geo-alt-fill text-gold me-1"></i> Alcance Operativo</div>
+                  <div class="academic-value">Senkata &amp; Villa Adela (Bolivia · UTC-4)</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="academic-item">
+                  <div class="academic-label"><i class="bi bi-shield-check text-gold me-1"></i> Despliegue &amp; Repo</div>
+                  <div class="academic-value">GitHub · Vercel + Render + Neon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- =====================================================================
+       SECCIÓN 2: PRESENTACIÓN DEL PROYECTO (REQUERIMIENTOS Y GALERÍA)
+       ===================================================================== -->
+  <section id="presentacion" class="section-padded section-offset">
+    <div class="container">
+      <div class="text-center max-w-75 mx-auto mb-5 reveal-up">
+        <span class="section-kicker">
+          <i class="bi bi-scissors"></i> Presentación del Sistema
+        </span>
+        <h2 class="section-title">
+          Transformación Digital para <span class="text-gradient-gold">Royal Barber Club</span>
+        </h2>
+        <p class="text-secondary-custom mx-auto" style="max-width: 760px;">
+          Solución web integral compuesta por un <strong>Portal Público para Clientes</strong> y un
+          <strong>Panel Administrativo basado en roles</strong> que centraliza reservas en vivo,
+          cobros QR, inventario multi-sucursal, comisiones y analítica ejecutiva.
+        </p>
+      </div>
+
+      <!-- Galería Moderna de Barbería + Contexto -->
+      <div class="row g-4 mb-5 reveal-up">
+        <div class="col-lg-4">
+          <div class="gallery-frame">
+            <img src="assets/img/barber-service.jpg" alt="Barbero realizando corte de precisión en Royal Barber Club" />
+            <div class="gallery-caption">
+              <span class="badge bg-warning text-dark fw-semibold mb-2">Experiencia &amp; Atenciones</span>
+              <h3 class="h5 fw-bold text-white mb-1">Citas Online y Walk-in</h3>
+              <p class="small text-secondary-custom mb-0">
+                Agenda en tiempo real por sucursal, registro automático de barbero y calificación 1–5 estrellas.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="gallery-frame">
+            <img src="assets/img/barber-tech.jpg" alt="Mostrador moderno con tablet de reservas digitales" />
+            <div class="gallery-caption">
+              <span class="badge bg-info text-dark fw-semibold mb-2">Multi-Sucursal En Vivo</span>
+              <h3 class="h5 fw-bold text-white mb-1">Senkata &amp; Villa Adela</h3>
+              <p class="small text-secondary-custom mb-0">
+                Calendarios independientes sincronizados vía WebSockets, pagos QR dinámicos y cierre de caja.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="gallery-frame">
+            <img src="assets/img/barber-tools.jpg" alt="Productos de barbería y herramientas de precisión" />
+            <div class="gallery-caption">
+              <span class="badge bg-success text-white fw-semibold mb-2">Stock &amp; Comisiones</span>
+              <h3 class="h5 fw-bold text-white mb-1">Inventario FIFO &amp; Marcas</h3>
+              <p class="small text-secondary-custom mb-0">
+                Control por lotes y caducidad (ej. OLEUNBEATY), alertas automáticas y comisiones (50% / 35–40%).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector Interactivo de los 4 Roles del Sistema -->
+      <div class="royal-card p-4 p-md-5 mb-5 reveal-up">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <span class="section-kicker"><i class="bi bi-person-badge-fill"></i> Control de Acceso</span>
+            <h3 class="h3 fw-bold mb-2">4 Roles Operativos y Portal</h3>
+            <p class="text-secondary-custom small mb-4">
+              Selecciona un rol para inspeccionar su alcance funcional y restricciones de seguridad
+              aplicadas en backend.
+            </p>
+            <div class="d-grid gap-2" id="rolesSelectorList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div id="roleDetailPanel" class="royal-card-gold p-4 h-100">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulos Funcionales con Filtro & Modales -->
+      <div class="mb-5 reveal-up">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+          <div>
+            <span class="section-kicker"><i class="bi bi-grid-1x2-fill"></i> Requerimientos Funcionales</span>
+            <h3 class="h3 fw-bold mb-1">Cobertura Funcional (Req. 1.1 – 1.14)</h3>
+            <p class="text-secondary-custom small mb-0">
+              Haz clic en cualquier tarjeta para abrir su detalle funcional completo en un modal.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="funcFilterBar">
+            <button type="button" class="pill-btn active" data-filter="all">Todos</button>
+            <button type="button" class="pill-btn" data-filter="operacion">Operación &amp; Agenda</button>
+            <button type="button" class="pill-btn" data-filter="finanzas">Pagos &amp; Stock</button>
+            <button type="button" class="pill-btn" data-filter="clientes">Clientes &amp; Portal</button>
+            <button type="button" class="pill-btn" data-filter="seguridad">Seguridad &amp; Offline</button>
+          </div>
+        </div>
+
+        <div class="row g-3" id="functionalModulesGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Flujo Interactivo de Reserva + QR Dinámico + Cobro ACID -->
+      <div class="royal-card p-4 p-md-5 mb-4 reveal-up">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div>
+            <span class="section-kicker"><i class="bi bi-qr-code"></i> Flujo End-to-End</span>
+            <h3 class="h4 fw-bold mb-1">Ciclo de Reserva, Adelanto QR y Cobro Atómico (ACID)</h3>
+            <p class="text-secondary-custom small mb-0">
+              Explora paso a paso cómo interactúan el Portal del Cliente, la Caja y PostgreSQL.
+            </p>
+          </div>
+          <span class="badge rounded-pill text-bg-dark border border-warning border-opacity-50 text-gold px-3 py-2">
+            Clic en cada paso
+          </span>
+        </div>
+
+        <div class="row g-3" id="qrFlowStepper">
+          <div class="col-md-6 col-xl">
+            <div class="stepper-node active-step cursor-pointer" data-step="0" role="button" tabindex="0">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="module-code">PASO 01</span>
+                <i class="bi bi-calendar-plus text-gold"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-1">Reserva Online</h4>
+              <p class="small text-secondary-custom mb-0">Cliente elige sucursal, barbero, fecha y servicios. Bloqueo consultivo evita doble reserva.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl">
+            <div class="stepper-node cursor-pointer" data-step="1" role="button" tabindex="0">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="module-code">PASO 02</span>
+                <i class="bi bi-qr-code-scan text-gold"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-1">QR Dinámico</h4>
+              <p class="small text-secondary-custom mb-0">QrManualProveedor genera QR con monto de adelanto y código de referencia único. Cita queda Pendiente.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl">
+            <div class="stepper-node cursor-pointer" data-step="2" role="button" tabindex="0">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="module-code">PASO 03</span>
+                <i class="bi bi-patch-check-fill text-gold"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-1">Confirmación</h4>
+              <p class="small text-secondary-custom mb-0">Admin/Encargado verifica el pago y confirma. Cita pasa a Confirmada y se transmite por Socket.IO.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl">
+            <div class="stepper-node cursor-pointer" data-step="3" role="button" tabindex="0">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="module-code">PASO 04</span>
+                <i class="bi bi-scissors text-gold"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-1">Atención Real</h4>
+              <p class="small text-secondary-custom mb-0">Al llegar el cliente (o walk-in), se registra la Atención con precios congelados (snapshot).</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl">
+            <div class="stepper-node cursor-pointer" data-step="4" role="button" tabindex="0">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="module-code">PASO 05</span>
+                <i class="bi bi-database-lock text-gold"></i>
+              </div>
+              <h4 class="h6 fw-bold mb-1">Cobro ACID</h4>
+              <p class="small text-secondary-custom mb-0">1 transacción bloquea fila, registra pago, calcula comisión (50%/35-40%), suma puntos y descuenta stock FIFO.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="qrStepInspector" class="mt-3 p-3 rounded-3 bg-black bg-opacity-50 border border-warning border-opacity-25 small text-secondary-custom">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Requerimientos No Funcionales -->
+      <div class="row g-3 reveal-up">
+        <div class="col-md-4 col-lg">
+          <div class="academic-item">
+            <i class="bi bi-phone-fill text-gold fs-5 mb-2 d-block"></i>
+            <h4 class="h6 fw-bold">100% Responsive</h4>
+            <p class="small text-secondary-custom mb-0">Adaptado a computadora, celular y tablet para recepción y clientes.</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg">
+          <div class="academic-item">
+            <i class="bi bi-shield-lock-fill text-gold fs-5 mb-2 d-block"></i>
+            <h4 class="h6 fw-bold">Privacidad Bolivia</h4>
+            <p class="small text-secondary-custom mb-0">Cumplimiento de protección de datos personales con exportación y anonimización.</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-lg">
+          <div class="academic-item">
+            <i class="bi bi-cloud-slash-fill text-gold fs-5 mb-2 d-block"></i>
+            <h4 class="h6 fw-bold">Modo Offline Parcial</h4>
+            <p class="small text-secondary-custom mb-0">Registro de atenciones walk-in, ventas y caja en IndexedDB con sincronización.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="academic-item">
+            <i class="bi bi-diagram-2-fill text-gold fs-5 mb-2 d-block"></i>
+            <h4 class="h6 fw-bold">Escalabilidad</h4>
+            <p class="small text-secondary-custom mb-0">Modelo multi-sucursal preparado para abrir nuevas sedes sin rediseño.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="academic-item">
+            <i class="bi bi-clock-history text-gold fs-5 mb-2 d-block"></i>
+            <h4 class="h6 fw-bold">Disponibilidad 24/7</h4>
+            <p class="small text-secondary-custom mb-0">Portal público continuo para reservas y consultas en cualquier horario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- =====================================================================
+       SECCIÓN 3: DETALLE TÉCNICO COMPLETO (DE LO MACRO A LO MICRO)
+       ===================================================================== -->
+  <section id="detalle-tecnico" class="section-padded section-offset">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4 reveal-up">
+        <div>
+          <span class="section-kicker">
+            <i class="bi bi-terminal-fill"></i> Ingeniería &amp; Defensa Técnica
+          </span>
+          <h2 class="section-title mb-1">
+            Detalle Técnico <span class="text-gradient-gold">De lo Macro a lo Micro</span>
+          </h2>
+          <p class="text-secondary-custom mb-0" style="max-width: 720px;">
+            Arquitectura de Monolito Modular en NestJS, ciclo exacto de peticiones HTTP, concurrencia en
+            PostgreSQL, WebSockets, seguridad criptográfica y orquestación Docker / Kubernetes.
+          </p>
+        </div>
+        <div class="d-flex gap-2">
+          <button
+            type="button"
+            class="btn-glass-modern py-2 px-3"
+            data-bs-toggle="modal"
+            data-bs-target="#modalKubernetes"
+          >
+            <i class="bi bi-hdd-stack text-gold"></i>
+            <span>Manifiestos k8s/ (9)</span>
+          </button>
+          <button
+            type="button"
+            class="btn-gold-modern py-2 px-3"
+            data-bs-toggle="modal"
+            data-bs-target="#modalDefensaTecnica"
+          >
+            <i class="bi bi-easel2-fill"></i>
+            <span>Vista Defensa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Pills for Technical Sections -->
+      <ul class="nav nav-pills tech-nav-tabs mb-4 reveal-up" id="techTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="tab-arq-btn"
+            data-bs-toggle="pill"
+            data-bs-target="#tab-arq"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-diagram-3 me-2"></i>1. Arquitectura &amp; 21 Módulos
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="tab-http-btn"
+            data-bs-toggle="pill"
+            data-bs-target="#tab-http"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-shield-lock me-2"></i>2. Ciclo HTTP, API &amp; Seguridad
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="tab-db-btn"
+            data-bs-toggle="pill"
+            data-bs-target="#tab-db"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-database-gear me-2"></i>3. PostgreSQL ACID &amp; Sockets
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="tab-ops-btn"
+            data-bs-toggle="pill"
+            data-bs-target="#tab-ops"
+            type="button"
+            role="tab"
+          >
+            <i class="bi bi-boxes me-2"></i>4. Cron, PDF, DevOps &amp; Frontend
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content reveal-up" id="techTabsContent">
+        <!-- TAB 1: ARQUITECTURA & 21 MÓDULOS -->
+        <div class="tab-pane fade show active" id="tab-arq" role="tabpanel">
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-layers-half me-2"></i>¿Por qué Monolito Modular y no Microservicios?
+                </h3>
+                <p class="small text-secondary-custom">
+                  En una barbería multi-sucursal, cobrar una atención debe actualizar dentro de
+                  <strong>una única transacción atómica (ACID)</strong> en PostgreSQL cinco operaciones críticas:
+                </p>
+                <ul class="small text-secondary-custom mb-3">
+                  <li>Registro o cierre de la <strong class="text-white">atención</strong></li>
+                  <li>Confirmación del <strong class="text-white">pago</strong> y aplicación de adelanto</li>
+                  <li>Acumulación/canje de <strong class="text-white">puntos de fidelidad</strong></li>
+                  <li>Cálculo de la <strong class="text-white">comisión del barbero</strong></li>
+                  <li>Descuento de stock FIFO del <strong class="text-white">inventario</strong></li>
+                </ul>
+                <div class="p-3 rounded-3 bg-black bg-opacity-50 border border-secondary border-opacity-25 small">
+                  <strong class="text-white">Ventaja arquitectónica:</strong> Con microservicios esto exigiría
+                  sagas distribuidas y mayor latencia. El Monolito Modular en NestJS garantiza límites estrictos por
+                  módulo, inyección de dependencias (IoC) y atomicidad local sin sobrecarga operativa.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-sliders me-2"></i>Arranque Global Centralizado (<code class="text-gold">main.ts</code>)
+                </h3>
+                <div class="code-block-dark mb-3">
+                  <div><span class="text-info">process.env.TZ</span> = <span class="text-warning">'America/La_Paz'</span>; <span class="text-secondary">// Hora oficial Bolivia</span></div>
+                  <div>app.<span class="text-info">setGlobalPrefix</span>(<span class="text-warning">'api/v1'</span>); <span class="text-secondary">// Versionado API</span></div>
+                  <div>app.<span class="text-info">use</span>(helmet(...)); <span class="text-secondary">// Clickjacking, MIME sniffing</span></div>
+                  <div>app.<span class="text-info">use</span>(cookieParser()); <span class="text-secondary">// Cookies httpOnly</span></div>
+                  <div>app.<span class="text-info">set</span>(<span class="text-warning">'trust proxy'</span>, <span class="text-success">1</span>); <span class="text-secondary">// IP real detrás de Nginx</span></div>
+                  <div>app.<span class="text-info">enableCors</span>({ origin: URL_FRONTEND, credentials: <span class="text-success">true</span> });</div>
+                </div>
+                <p class="small text-secondary-custom mb-0">
+                  La arquitectura en capas (<strong class="text-white">Módulos → Controladores → Servicios → Repositorios/Entidades</strong>)
+                  centraliza seguridad, validación y manejo de excepciones mediante Guards, Pipes, Interceptors y Filters globales.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="royal-card p-4">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+              <div>
+                <h3 class="h5 fw-bold mb-1">21 Módulos de Dominio (<code class="text-gold">backend/src/modulos/</code>)</h3>
+                <p class="small text-secondary-custom mb-0">Arquitectura modular estricta con responsabilidades aisladas.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2" id="nestFilterBar">
+                <button type="button" class="pill-btn active" data-nest-filter="all">Todos (21)</button>
+                <button type="button" class="pill-btn" data-nest-filter="Seguridad">Seguridad</button>
+                <button type="button" class="pill-btn" data-nest-filter="Finanzas">Finanzas</button>
+                <button type="button" class="pill-btn" data-nest-filter="Operación">Operación &amp; Tiempo Real</button>
+              </div>
+            </div>
+            <div class="row g-2" id="nestModulesGrid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CICLO HTTP, API & SEGURIDAD -->
+        <div class="tab-pane fade" id="tab-http" role="tabpanel">
+          <div class="row g-4 mb-4">
+            <div class="col-lg-5">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-arrow-down-up me-2"></i>Ciclo de Vida HTTP (8 Pasos)
+                </h3>
+                <div class="d-grid gap-2" id="pipelineStepsList">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="royal-card-gold p-4 h-100 d-flex flex-column justify-content-between">
+                <div id="pipelineDetailBox">
+                  <!-- Populated by JS -->
+                </div>
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                  <h4 class="h6 fw-bold text-white mb-2">
+                    <i class="bi bi-braces text-gold me-2"></i>API REST + OpenAPI Swagger + Sincronización Offline
+                  </h4>
+                  <p class="small text-secondary-custom mb-2">
+                    Endpoints stateless bajo <code class="text-gold">/api/v1</code> con DTOs validados por
+                    <code class="text-info">class-validator</code>, <code class="text-info">ParseUUIDPipe</code>,
+                    documentación automática en <code class="text-gold">/api/docs</code> (<code class="text-info">@ApiTags</code> /
+                    <code class="text-info">@ApiBearerAuth</code>) y códigos semánticos precisos (incluyendo
+                    <code class="text-danger">423 Locked</code>).
+                  </p>
+                  <p class="small text-secondary-custom mb-0">
+                    <strong class="text-white">Idempotencia Offline:</strong> <code class="text-info">sincronizacion.servicio.ts</code>
+                    recibe lotes (<code class="text-warning">ATENCION</code>, <code class="text-warning">VENTA</code>,
+                    <code class="text-warning">MOVIMIENTO_CAJA</code>), los ordena cronológicamente, valida cada DTO con
+                    <code class="text-info">plainToInstance + validate</code> y verifica el <code class="text-gold">idLocal</code> del navegador para evitar cobros duplicados.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seguridad & Privacidad -->
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-shield-fill-check me-2"></i>Seguridad Criptográfica, RBAC &amp; Privacidad
+                </h3>
+                <div class="row g-3 small">
+                  <div class="col-sm-6">
+                    <div class="academic-item">
+                      <strong class="text-white d-block mb-1">JWT + Refresh Rotativo</strong>
+                      <span class="text-secondary-custom">
+                        Access Token de <strong>15 min</strong> y Refresh Token de <strong>7 días</strong> en cookie
+                        <code class="text-info">httpOnly</code> (path <code class="text-gold">/api/v1/autenticacion</code>), almacenado solo como hash SHA-256 en BD y rotado con marca <code class="text-info">usadoEn</code>.
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="academic-item">
+                      <strong class="text-white d-block mb-1">Hashing &amp; Fuerza Bruta</strong>
+                      <span class="text-secondary-custom">
+                        Contraseñas cifradas con <code class="text-info">bcryptjs</code> (<strong>12 rondas</strong> de salt).
+                        Tras <strong>3 fallos</strong> (<code class="text-warning">MAX_INTENTOS_LOGIN</code>), bloqueo de <strong>5 min</strong> retornando <code class="text-danger">423 Locked</code> con <code class="text-info">segundosRestantes</code>.
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="academic-item">
+                      <strong class="text-white d-block mb-1">Alcance por Sucursal</strong>
+                      <span class="text-secondary-custom">
+                        <code class="text-info">alcance-sucursal.ts</code> (<code class="text-gold">resolverSucursal</code> y
+                        <code class="text-gold">verificarAccesoSucursal</code>) impide que un encargado o barbero acceda a datos de otra sucursal.
+                      </span>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="academic-item">
+                      <strong class="text-white d-block mb-1">Auditoría &amp; Ley Boliviana</strong>
+                      <span class="text-secondary-custom">
+                        Bitácora de <code class="text-info">INGRESO</code>, <code class="text-info">SALIDA</code> e
+                        <code class="text-info">INGRESO_FALLIDO</code>. Portal cliente incluye
+                        <code class="text-gold">GET /api/v1/mi/datos/exportar</code> y
+                        <code class="text-danger">DELETE /api/v1/mi/cuenta</code> (anonimización).
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="royal-card-gold p-4 h-100">
+                <span class="font-mono-code text-gold small d-block mb-1">AUTOCONTENIDO · SIN DEPENDENCIA EXTERNA</span>
+                <h3 class="h5 fw-bold mb-2">CAPTCHA SVG (<code class="text-gold">captcha.servicio.ts</code>)</h3>
+                <p class="small text-secondary-custom mb-3">
+                  Genera 5 caracteres sin ambigüedad visual (sin <code class="text-warning">0/O</code> ni <code class="text-warning">1/I</code>),
+                  guarda su hash SHA-256 en memoria con TTL de 5 min y se destruye al primer uso. Ideal para entornos offline o locales sin Google/Cloudflare.
+                </p>
+                <div class="captcha-preview-box w-100 justify-content-between mb-3">
+                  <div id="captchaSvgContainer"></div>
+                  <button type="button" id="btnRegenerarCaptcha" class="btn btn-sm btn-glass-modern px-3 py-2">
+                    <i class="bi bi-arrow-clockwise text-gold"></i>
+                    <span>Regenerar</span>
+                  </button>
+                </div>
+                <div class="small font-mono-code text-secondary-custom">
+                  Simulación visual fiel al SVG generado en backend con líneas y puntos de ruido.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: POSTGRESQL, CONCURRENCIA & WEBSOCKETS -->
+        <div class="tab-pane fade" id="tab-db" role="tabpanel">
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-database-fill-lock me-2"></i>PostgreSQL + TypeORM (35 Entidades)
+                </h3>
+                <ul class="small text-secondary-custom mb-3">
+                  <li class="mb-2">
+                    <strong class="text-white">Entidad Base (<code class="text-info">entidad-base.ts</code>):</strong>
+                    Hereda <code class="text-gold">id</code> (UUID v4), <code class="text-gold">creadoEn</code>,
+                    <code class="text-gold">actualizadoEn</code> y <code class="text-gold">eliminadoEn</code>
+                    (<code class="text-info">@DeleteDateColumn</code>) para eliminación lógica y trazabilidad de reportes.
+                  </li>
+                  <li class="mb-2">
+                    <strong class="text-white">Estrategia Snake Case &amp; Migraciones:</strong>
+                    <code class="text-info">EstrategiaNombresSnake</code> mapea camelCase a <code class="text-gold">snake_case</code>.
+                    <code class="text-info">synchronize: false</code> y <code class="text-info">migrationsRun: true</code> en producción.
+                  </li>
+                  <li>
+                    <strong class="text-white">Precios Congelados (Snapshot):</strong>
+                    Al crear cita o atención se copian nombre y <code class="text-gold">precioUnitario</code> en detalle,
+                    evitando que cambios futuros en el catálogo alteren el historial financiero pasado.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="royal-card-gold p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-lightning-charge-fill me-2"></i>Control Avanzado de Concurrencia
+                </h3>
+                <div class="code-block-dark mb-3">
+                  <div class="text-secondary">// 1. Bloqueo consultivo transaccional por barbero</div>
+                  <div><span class="text-info">SELECT</span> <span class="text-warning">pg_advisory_xact_lock</span>(<span class="text-success">hashtext($1)</span>);</div>
+                  <div class="mt-2 text-secondary">// 2. Bloqueo pesimista en cobros y lotes FIFO</div>
+                  <div>lock: { mode: <span class="text-warning">'pessimistic_write'</span> }</div>
+                </div>
+                <p class="small text-secondary-custom mb-2">
+                  <strong class="text-white">CitasServicio.bloquearBarbero:</strong> Impide race conditions si dos clientes reservan al mismo barbero en el mismo segundo.
+                </p>
+                <p class="small text-secondary-custom mb-0">
+                  <strong class="text-white">AtencionesServicio.procesarCobro &amp; Inventario:</strong> Bloquean filas con <code class="text-info">pessimistic_write</code> para evitar cobros dobles y consumir lotes FIFO por fecha de vencimiento (<code class="text-info">consumirLotes</code>), emitiendo <code class="text-warning">EVENTOS.STOCK_BAJO</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="royal-card p-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6">
+                <h3 class="h5 fw-bold text-gold mb-2">
+                  <i class="bi bi-broadcast-pin me-2"></i>Tiempo Real con Socket.IO (<code class="text-gold">/agenda</code>)
+                </h3>
+                <p class="small text-secondary-custom mb-3">
+                  <strong class="text-white">¿Por qué WebSockets y no Polling HTTP?</strong> Consultar cada 5–10 segundos
+                  generaría tráfico innecesario y dejaría segundos muertos de doble reserva. Con <code class="text-info">AgendaGateway</code>,
+                  recepcionistas y barberos se unen a la sala <code class="text-gold">sucursal:${sucursalId}</code> y reciben
+                  al instante <code class="text-info">cita-creada</code>, <code class="text-info">cita-actualizada</code> y <code class="text-info">bloqueo-actualizado</code>.
+                </p>
+              </div>
+              <div class="col-lg-6">
+                <div class="academic-item">
+                  <h4 class="h6 fw-bold text-white mb-2">
+                    <i class="bi bi-diagram-3 text-gold me-2"></i>Desacoplamiento con <code class="text-info">EventEmitter2</code>
+                  </h4>
+                  <p class="small text-secondary-custom mb-2">
+                    <code class="text-white">CitasServicio</code> no importa directamente a <code class="text-white">AgendaGateway</code> (evita acoplamiento circular).
+                    Emite eventos internos (<code class="text-gold">CITA_CREADA</code>, <code class="text-gold">CITA_ACTUALIZADA</code>,
+                    <code class="text-gold">CITA_CONFIRMADA</code>, <code class="text-gold">CITA_CANCELADA</code>, <code class="text-gold">BLOQUEO_ACTUALIZADO</code>).
+                  </p>
+                  <p class="small text-secondary-custom mb-0">
+                    Tanto <code class="text-info">AgendaGateway</code> como <code class="text-info">NotificacionesOyente</code>
+                    (<code class="text-warning">{ async: true }</code>) reaccionan por separado.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CRON, PDF, DEVOPS & FRONTEND -->
+        <div class="tab-pane fade" id="tab-ops" role="tabpanel">
+          <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-alarm-fill me-2"></i>5 Tareas Programadas (<code class="text-gold">@Cron</code> · Bolivia)
+                </h3>
+                <div class="d-grid gap-2" id="cronJobsList">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-3">
+                  <i class="bi bi-file-earmark-pdf-fill me-2"></i>Notificaciones, PDFKit, Pagos QR y Archivos
+                </h3>
+                <div class="d-grid gap-2 small">
+                  <div class="academic-item">
+                    <strong class="text-white">Canales de Notificación:</strong>
+                    <span class="text-secondary-custom d-block">
+                      <code class="text-info">CorreoCanal</code> (SMTP <code class="text-gold">nodemailer</code> + Mailpit en dev) y
+                      <code class="text-info">WhatsappCanal</code> listo para Meta WhatsApp Cloud API (<code class="text-warning">WHATSAPP_URL_API</code>).
+                    </span>
+                  </div>
+                  <div class="academic-item">
+                    <strong class="text-white">Reportes PDF en Servidor (PDFKit):</strong>
+                    <span class="text-secondary-custom d-block">
+                      <code class="text-info">GeneradorPdfServicio</code> emite documentos A4 en streaming binario (<code class="text-gold">application/pdf</code>) con diseño corporativo consistente.
+                    </span>
+                  </div>
+                  <div class="academic-item">
+                    <strong class="text-white">Pagos QR Desacoplados &amp; Archivos:</strong>
+                    <span class="text-secondary-custom d-block">
+                      Token <code class="text-info">PROVEEDOR_PAGO</code> permite sustituir <code class="text-gold">QrManualProveedor</code> (<code class="text-info">qrcode</code>) por una pasarela bancaria sin tocar <code class="text-white">PagosServicio</code>. <code class="text-info">ArchivosServicio</code> valida JPG/PNG/WEBP (máx. 3 MB).
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="royal-card-gold p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h3 class="h5 fw-bold text-gold mb-0">
+                    <i class="bi bi-box-seam me-2"></i>Docker Multi-Stage &amp; Kubernetes
+                  </h3>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-glass-modern py-1 px-3"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalKubernetes"
+                  >
+                    Ver 9 Manifiestos
+                  </button>
+                </div>
+                <p class="small text-secondary-custom mb-2">
+                  <strong class="text-white">Docker:</strong> Multi-stage builds con imágenes ligeras
+                  <code class="text-info">node:22-alpine</code> y <code class="text-info">nginx:1.27-alpine</code> + <code class="text-warning">HEALTHCHECK</code>.
+                  Nginx sirve el SPA con <code class="text-info">try_files</code> y actúa como reverse proxy hacia
+                  <code class="text-gold">/api</code>, <code class="text-gold">/archivos</code> y <code class="text-gold">/socket.io</code> (WebSocket Upgrade).
+                </p>
+                <p class="small text-secondary-custom mb-0">
+                  <strong class="text-white">Kubernetes (<code class="text-gold">k8s/</code>):</strong> Namespace
+                  <code class="text-info">royal-barber</code>, PVCs persistentes para PostgreSQL (1Gi) y uploads, Job de migraciones/semillas,
+                  2 réplicas de frontend y Ingress L7 con timeout de 3600s para WebSockets.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="royal-card p-4 h-100">
+                <h3 class="h5 fw-bold text-gold mb-2">
+                  <i class="bi bi-window-sidebar me-2"></i>Frontend SPA + PWA (<code class="text-gold">React + Vite</code>)
+                </h3>
+                <ul class="small text-secondary-custom mb-0">
+                  <li class="mb-1"><strong class="text-white">Code Splitting &amp; Rutas:</strong> <code class="text-info">React.lazy</code> + <code class="text-info">Suspense</code> y <code class="text-gold">RutaProtegida</code> separando portal público de <code class="text-info">/panel/*</code>.</li>
+                  <li class="mb-1"><strong class="text-white">Estado Servidor vs Sesión:</strong> TanStack Query (<code class="text-gold">staleTime: 30000</code>, <code class="text-info">useConsulta</code>) + Zustand (<code class="text-info">sesion.almacen.ts</code>) + Axios con refresco silencioso.</li>
+                  <li class="mb-1"><strong class="text-white">UI &amp; Validación:</strong> React Hook Form + Zod, Recharts (barras/torta, CSV/PDF), Tailwind CSS + Radix UI.</li>
+                  <li><strong class="text-white">PWA + IndexedDB:</strong> Dexie (<code class="text-info">base-local.ts</code>) cachea catálogo y encola <code class="text-warning">ATENCION</code>, <code class="text-warning">VENTA</code> y <code class="text-warning">MOVIMIENTO_CAJA</code> offline con <code class="text-gold">idLocal</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer-royal">
+    <div class="container">
+      <div class="row g-4 align-items-center justify-content-between">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark"><i class="bi bi-scissors"></i></span>
+            <div>
+              <strong class="text-white d-block">Royal Barber Club · Sistema de Gestión Integral v1.3</strong>
+              <small class="text-secondary-custom">
+                Autor: <strong class="text-gold">Roberto Carlos Mamani Quispe</strong> · Materia: Desarrollo Web Backend · Docente: Lic. Felipez
+              </small>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-lg-end">
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="#hero" class="btn btn-sm btn-glass-modern py-1 px-3">
+              <i class="bi bi-arrow-up text-gold"></i> Inicio
+            </a>
+            <a href="#" class="btn btn-sm btn-glass-modern py-1 px-3" data-link-key="github">
+              <i class="bi bi-github"></i> GitHub
+            </a>
+            <a href="#" class="btn btn-sm btn-glass-modern py-1 px-3" data-link-key="vercel">
+              <i class="bi bi-triangle-fill"></i> Vercel
+            </a>
+            <a href="#" class="btn btn-sm btn-glass-modern py-1 px-3" data-link-key="render">
+              <i class="bi bi-hdd-network"></i> Render
+            </a>
+            <a href="#" class="btn btn-sm btn-glass-modern py-1 px-3" data-link-key="neon">
+              <i class="bi bi-database"></i> Neon
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALES BOOTSTRAP 5
+       ===================================================================== -->
+
+  <!-- Modal 1: Detalle de Módulo Funcional -->
+  <div class="modal fade modal-royal" id="modalDetalleFuncional" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="module-code mb-2 d-inline-block" id="modalFuncCodigo">1.1</span>
+            <h3 class="modal-title h4 fw-bold text-white" id="modalFuncTitulo">Módulo</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-secondary-custom mb-3" id="modalFuncResumen"></p>
+          <h4 class="h6 text-gold text-uppercase mb-2">Especificaciones del Requerimiento</h4>
+          <ul class="list-group list-group-flush bg-transparent" id="modalFuncLista"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass-modern py-2 px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Guía de Defensa Técnica -->
+  <div class="modal fade modal-royal" id="modalDefensaTecnica" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="font-mono-code text-gold small d-block">RESUMEN EJECUTIVO DE ARQUITECTURA</span>
+            <h3 class="modal-title h4 fw-bold text-white">
+              Defensa Técnica Backend — Royal Barber Club (Lic. Felipez)
+            </h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="academic-item">
+                <div class="academic-label">1. Patrón Arquitectónico</div>
+                <div class="academic-value text-gold">Monolito Modular en NestJS</div>
+                <p class="small text-secondary-custom mt-1 mb-0">
+                  21 módulos con límites estrictos, evitando sagas distribuidas y garantizando transacciones ACID al cobrar.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="academic-item">
+                <div class="academic-label">2. Concurrencia PostgreSQL</div>
+                <div class="academic-value text-gold">Locks Consultivos + Pesimistas</div>
+                <p class="small text-secondary-custom mt-1 mb-0">
+                  <code class="text-info">pg_advisory_xact_lock</code> al reservar barbero y <code class="text-info">pessimistic_write</code> en cobros e inventario FIFO.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="academic-item">
+                <div class="academic-label">3. Seguridad Integral</div>
+                <div class="academic-value text-gold">JWT + Refresh Cookie + CAPTCHA</div>
+                <p class="small text-secondary-custom mt-1 mb-0">
+                  JWT 15m, cookie <code class="text-info">httpOnly</code> rotativa SHA-256, bcryptjs 12 rondas, CAPTCHA SVG propio y bloqueo 423.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-3 bg-black bg-opacity-50 border border-secondary border-opacity-25 mb-3">
+            <h4 class="h6 fw-bold text-white mb-2">Puntos Clave de Preguntas en Defensa:</h4>
+            <ul class="small text-secondary-custom mb-0">
+              <li class="mb-1"><strong class="text-white">¿Cómo evitas dobles reservas simultáneas?</strong> Combinando bloqueo consultivo <code class="text-gold">pg_advisory_xact_lock(hashtext($1))</code> por barbero dentro de la transacción y notificación instantánea en la sala <code class="text-info">sucursal:${sucursalId}</code> vía Socket.IO.</li>
+              <li class="mb-1"><strong class="text-white">¿Cómo garantizas que el historial financiero no cambie?</strong> Congelamiento de precios (snapshot de nombre y <code class="text-gold">precioUnitario</code>) en el detalle al crear la cita o atención, más eliminación lógica con <code class="text-info">@DeleteDateColumn</code>.</li>
+              <li class="mb-1"><strong class="text-white">¿Cómo funciona el modo sin internet?</strong> Dexie guarda operaciones en IndexedDB con <code class="text-gold">idLocal</code>; al reconectar, <code class="text-info">sincronizacion.servicio.ts</code> valida cada DTO en orden cronológico garantizando idempotencia ante reintentos.</li>
+              <li><strong class="text-white">¿Cómo se aisla cada sucursal?</strong> <code class="text-info">RolesGuardia</code> valida el rol y <code class="text-info">alcance-sucursal.ts</code> verifica que encargados y barberos solo accedan a Senkata o Villa Adela según su asignación.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-gold-modern py-2 px-4" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Manifiestos Kubernetes k8s/ -->
+  <div class="modal fade modal-royal" id="modalKubernetes" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="font-mono-code text-gold small d-block">ORQUESTACIÓN DE CLÚSTER</span>
+            <h3 class="modal-title h4 fw-bold text-white">Manifiestos Kubernetes (<code class="text-gold">k8s/</code>)</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-secondary-custom mb-3">
+            Además del despliegue en la nube (Vercel + Render + Neon), el repositorio incluye la infraestructura
+            completa contenerizada para clústeres Kubernetes con auto-recuperación y persistencia:
+          </p>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle small mb-0">
+              <thead>
+                <tr class="text-gold">
+                  <th>Archivo</th>
+                  <th>Recurso</th>
+                  <th>Propósito en Producción</th>
+                </tr>
+              </thead>
+              <tbody id="k8sTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass-modern py-2 px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Configurar & Probar Enlaces Reales -->
+  <div class="modal fade modal-royal" id="modalConfigEnlaces" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="font-mono-code text-gold small d-block">GESTOR DE ENLACES DEL PORTAFOLIO</span>
+            <h3 class="modal-title h4 fw-bold text-white" id="modalConfigTitle">
+              Conecta tus URLs de GitHub, Vercel, Render y Neon
+            </h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalLinkAlert" class="alert alert-dark border border-warning border-opacity-50 small mb-3">
+            Pega tus enlaces reales aquí para probarlos al instante en tu navegador (se guardan en <code class="text-gold">localStorage</code>)
+            o edita directamente <code class="text-gold">assets/js/config.js</code> antes de subir a GitHub.
+          </div>
+
+          <form id="formConfigEnlaces" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small text-secondary-custom">Repositorio GitHub</label>
+              <input type="url" class="form-control form-control-dark" id="inputUrlGithub" placeholder="https://github.com/usuario/proyecto" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-secondary-custom">Frontend Vercel</label>
+              <input type="url" class="form-control form-control-dark" id="inputUrlVercel" placeholder="https://tu-app.vercel.app" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-secondary-custom">Backend API Render</label>
+              <input type="url" class="form-control form-control-dark" id="inputUrlRender" placeholder="https://tu-api.onrender.com/api/v1/sucursales" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-secondary-custom">Swagger / OpenAPI (/api/docs)</label>
+              <input type="url" class="form-control form-control-dark" id="inputUrlSwagger" placeholder="https://tu-api.onrender.com/api/docs" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small text-secondary-custom">Neon PostgreSQL (Enlace o consola del proyecto)</label>
+              <input type="url" class="form-control form-control-dark" id="inputUrlNeon" placeholder="https://console.neon.tech/..." />
+            </div>
+          </form>
+
+          <div id="directOpenContainer" class="mt-3 d-none">
+            <a id="btnAbrirUrlActual" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass-modern">
+              <i class="bi bi-box-arrow-up-right text-gold"></i>
+              <span>Abrir enlace seleccionado en nueva pestaña</span>
+            </a>
+          </div>
+        </div>
+        <div class="modal-footer d-flex flex-wrap justify-content-between gap-2">
+          <button type="button" id="btnRestablecerUrls" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            Restablecer Plantilla
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" id="btnCopiarConfigJs" class="btn btn-sm btn-glass-modern py-2 px-3">
+              <i class="bi bi-code-slash text-gold"></i> Copiar JSON para config.js
+            </button>
+            <button type="button" id="btnGuardarUrls" class="btn btn-sm btn-gold-modern py-2 px-4">
+              <i class="bi bi-check-lg"></i> Guardar y Aplicar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="royalToast" class="toast align-items-center text-bg-dark border border-warning border-opacity-50" role="alert">
+      <div class="d-flex">
+        <div class="toast-body small" id="royalToastBody">Listo</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Project Scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

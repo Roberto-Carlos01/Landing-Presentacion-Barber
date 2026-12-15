@@ -1,0 +1,39 @@
+# Dependencias y entornos locales
+node_modules/
+.pnpm-store/
+vendor/
+
+# Variables de entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Archivos generados y builds
+dist/
+build/
+out/
+.cache/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Editores e IDEs
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+.vercel
