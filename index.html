@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal Barber Club | Portafolio Backend — Roberto Carlos Mamani Quispe</title>
+  <title>Royal Barber Club | Roberto Carlos Mamani Quispe</title>
   <meta
     name="description"
     content="Portafolio académico y presentación técnica del Sistema de Gestión Integral Royal Barber Club. Desarrollado por Roberto Carlos Mamani Quispe para la materia Desarrollo Web Backend (Lic. Felipez)."
@@ -44,7 +44,6 @@
         </span>
         <div class="d-flex flex-column lh-1">
           <span class="fw-bold text-white fs-6 font-display">Royal Barber Club</span>
-          <small class="text-gold font-mono-code" style="font-size: 0.7rem;">BACKEND PORTFOLIO · v1.3</small>
         </div>
       </a>
 
@@ -119,7 +118,6 @@
         <div class="col-lg-7">
           <div class="hero-pill">
             <span class="pulse-dot"></span>
-            <span>Sistema Web Multi-Sucursal · Portafolio Backend</span>
           </div>
 
           <h1 class="hero-title">
@@ -131,10 +129,10 @@
 
           <p class="hero-lead mb-4">
             Plataforma integral de reservas en tiempo real, pagos QR dinámicos, inventario FIFO,
-            comisiones y modo offline para las sucursales <strong>Senkata</strong> y
-            <strong>Villa Adela</strong>. Desarrollado por
+            comisiones y modo offline para una cadena de Barberias <strong>Royal Barber Club</strong>
+            Desarrollado por
             <strong class="text-gold">Roberto Carlos Mamani Quispe</strong> para la materia
-            <strong>Desarrollo Web Backend</strong> (Docente: <strong>Lic. Felipez</strong>).
+            <strong>Desarrollo Web Backend</strong> (Docente: <strong>Lic. Jhonny Felipez Andrade</strong>).
           </p>
 
           <div class="d-flex flex-wrap gap-3 mb-4">
@@ -153,16 +151,11 @@
               data-bs-target="#modalDefensaTecnica"
             >
               <i class="bi bi-journal-code text-gold"></i>
-              <span>Guía de Defensa</span>
+              <span>Resumen Tecnico</span>
             </button>
           </div>
 
-          <div class="d-flex flex-wrap align-items-center gap-3 pt-2 text-secondary-custom small">
-            <span><i class="bi bi-check2-circle text-gold me-1"></i>Monolito Modular NestJS</span>
-            <span><i class="bi bi-check2-circle text-gold me-1"></i>PostgreSQL ACID + TypeORM</span>
-            <span><i class="bi bi-check2-circle text-gold me-1"></i>WebSockets Socket.IO</span>
-            <span><i class="bi bi-check2-circle text-gold me-1"></i>Docker &amp; Kubernetes</span>
-          </div>
+          
         </div>
 
         <div class="col-lg-5">
@@ -209,11 +202,11 @@
                 <span class="small fw-semibold text-white">
                   <i class="bi bi-mortarboard-fill text-gold me-2"></i>Autor &amp; Cátedra
                 </span>
-                <span class="font-mono-code small text-emerald-400" style="color: var(--emerald-400);">6 May 2026</span>
+                <span class="font-mono-code small text-emerald-400" style="color: var(--emerald-400);">17 Dic 2026</span>
               </div>
               <div class="small text-secondary-custom">
                 <div><strong class="text-white">Estudiante:</strong> Roberto Carlos Mamani Quispe</div>
-                <div><strong class="text-white">Materia:</strong> Desarrollo Web Backend · <strong class="text-white">Docente:</strong> Lic. Felipez</div>
+                <div><strong class="text-white">Materia:</strong> Desarrollo Web Backend · <strong class="text-white">Docente:</strong> Lic. Jhonny Felipez Andrade</div>
               </div>
             </div>
           </div>
@@ -262,7 +255,6 @@
               data-bs-target="#modalConfigEnlaces"
             >
               <i class="bi bi-pencil-square"></i>
-              <span>Editar / Verificar URLs</span>
             </button>
           </div>
         </div>
@@ -320,7 +312,32 @@
             </a>
           </div>
 
-          <!-- Render -->
+          <!-- Swagger -->
+          <div class="col-md-6 col-xl-3">
+            <a href="#" class="deploy-link-card" data-link-key="render">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="deploy-icon-box icon-render">
+                    <i class="bi bi-hdd-network-fill"></i>
+                  </span>
+                  <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25 font-mono-code">
+                    Documnetacion de la API
+                  </span>
+                </div>
+                <h3 class="h5 fw-bold mb-1">API Docs SWAGGER</h3>
+                <p class="small text-secondary-custom mb-3">
+                  Swagger de la API,  Socket.IO <code class="text-info">/agenda</code>, JWT + Refresh y PDFKit.
+                </p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
+                <span class="font-mono-code small text-gold text-truncate me-2" data-link-label="render">
+                  Swagger de la API
+                </span>
+                <i class="bi bi-arrow-up-right-circle-fill fs-5 text-gold"></i>
+              </div>
+            </a>
+          </div>
+
           <div class="col-md-6 col-xl-3">
             <a href="#" class="deploy-link-card" data-link-key="render">
               <div>
@@ -373,22 +390,7 @@
           </div>
         </div>
 
-        <!-- Cloud Data Flow Strip -->
-        <div class="cloud-flow-strip">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="small text-secondary-custom me-1">Flujo Cloud:</span>
-            <span class="flow-node"><i class="bi bi-triangle-fill text-white"></i> Vercel (React SPA + Dexie)</span>
-            <i class="bi bi-arrow-right text-gold"></i>
-            <span class="flow-node"><i class="bi bi-hdd-network text-info"></i> Render (NestJS + Socket.IO)</span>
-            <i class="bi bi-arrow-right text-gold"></i>
-            <span class="flow-node"><i class="bi bi-database-check text-success"></i> Neon (PostgreSQL 35 tablas)</span>
-          </div>
-          <div class="small font-mono-code text-secondary-custom">
-            <span id="linksStatusBadge" class="badge text-bg-dark border border-warning border-opacity-50 text-gold">
-              Modo Plantilla · Clic en cualquier enlace para personalizar o abrir
-            </span>
-          </div>
-        </div>
+        
       </div>
     </div>
   </section>
@@ -471,7 +473,7 @@
               <div class="col-sm-6">
                 <div class="academic-item">
                   <div class="academic-label"><i class="bi bi-person-check-fill text-gold me-1"></i> Docente Titular</div>
-                  <div class="academic-value" id="autorDocenteDisplay">Lic. Felipez</div>
+                  <div class="academic-value" id="autorDocenteDisplay">Lic. Jhonny Felipez Andrade</div>
                 </div>
               </div>
               <div class="col-sm-6">
@@ -483,7 +485,7 @@
               <div class="col-sm-6">
                 <div class="academic-item">
                   <div class="academic-label"><i class="bi bi-calendar-event text-gold me-1"></i> Versión &amp; Fecha</div>
-                  <div class="academic-value">Versión 1.3 · 6 de mayo de 2026</div>
+                  <div class="academic-value">Versión 1.3 · 17 de diciembre de 2026</div>
                 </div>
               </div>
               <div class="col-sm-6">
