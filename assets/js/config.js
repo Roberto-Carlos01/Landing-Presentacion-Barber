@@ -27,35 +27,35 @@ window.PORTFOLIO_CONFIG = {
    */
   enlaces: {
     github: {
-      url: 'https://github.com/tu-usuario/royal-barber-club',
+      url: 'https://github.com/tu-usuario/royal-barber- https://github.com/Roberto-Carlos01/Royal-Barber-Club',
       etiqueta: 'Repositorio GitHub',
       proveedor: 'GitHub',
       estado: 'Código Fuente Completo',
       esPlaceholder: true,
     },
     vercel: {
-      url: 'https://royal-barber-club.vercel.app',
+      url: 'https://royal-barber-club-ten.vercel.app',
       etiqueta: 'App Web Desplegada',
       proveedor: 'Vercel',
       estado: 'Frontend React + PWA',
       esPlaceholder: true,
     },
     render: {
-      url: 'https://royal-barber-api.onrender.com/api/v1/sucursales',
+      url: ' https://dashboard.render.com/web/srv-dchsosl9fdbs73dqqnn0',
       etiqueta: 'Backend API & Sockets',
       proveedor: 'Render',
       estado: 'NestJS REST + /agenda',
       esPlaceholder: true,
     },
     swagger: {
-      url: 'https://royal-barber-api.onrender.com/api/docs',
+      url: 'https://royal-barber-api.onrender.com/api/https://royal-barber-backend.onrender.com/api/docs',
       etiqueta: 'Documentación OpenAPI',
       proveedor: 'Swagger UI',
       estado: 'Contratos /api/docs',
       esPlaceholder: true,
     },
     neon: {
-      url: 'https://console.neon.tech',
+      url: 'https://console.neon.tech/app/projects/misty-river-47581754/',
       etiqueta: 'PostgreSQL Serverless',
       proveedor: 'Neon Tech',
       estado: '35 Entidades · ACID',
