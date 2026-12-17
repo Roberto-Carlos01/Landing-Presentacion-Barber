@@ -5,7 +5,6 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'royal_barber_portfolio_links_v1';
   const config = window.PORTFOLIO_CONFIG;
   const data = window.PROJECT_DATA;
 
@@ -159,154 +158,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Gestor Centralizado de Enlaces (GitHub, Vercel, Render, Swagger, Neon)
+     4. Enlaces Directos desde config.js (GitHub, Vercel, Render, Swagger, Neon)
      ------------------------------------------------------------------------ */
-  function loadEffectiveLinks() {
-    const base = structuredClone(config.enlaces);
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        Object.keys(parsed).forEach((key) => {
-          if (base[key] && parsed[key]) {
-            base[key].url = parsed[key];
-            base[key].esPlaceholder = false;
-          }
-        });
-      }
-    } catch {
-      // Ignore storage parsing errors
-    }
-    return base;
-  }
-
-  let activeLinks = loadEffectiveLinks();
-  const configModalEl = document.getElementById('modalConfigEnlaces');
-  const configModal = configModalEl ? new bootstrap.Modal(configModalEl) : null;
-
-  function renderLinks() {
-    activeLinks = loadEffectiveLinks();
-    let hasCustom = false;
+  function initLinkHandlers() {
+    const links = config.enlaces || {};
 
     document.querySelectorAll('[data-link-key]').forEach((anchor) => {
       const key = anchor.getAttribute('data-link-key');
-      const info = activeLinks[key];
-      if (!info) return;
+      const info = links[key];
+      const cleanUrl = info?.url?.trim();
+      if (!cleanUrl) return;
 
-      anchor.setAttribute('href', info.url);
+      anchor.setAttribute('href', cleanUrl);
       anchor.setAttribute('target', '_blank');
       anchor.setAttribute('rel', 'noopener noreferrer');
 
-      if (!info.esPlaceholder) hasCustom = true;
-
       const labelEl = anchor.querySelector(`[data-link-label="${key}"]`);
       if (labelEl) {
-        labelEl.textContent = info.url.replace(/^https?:\/\//, '');
-      }
-    });
-
-    const statusBadge = document.getElementById('linksStatusBadge');
-    if (statusBadge) {
-      statusBadge.textContent = hasCustom
-        ? 'URLs personalizadas aplicadas en este navegador'
-        : 'Modo Plantilla · Clic para abrir o configurar tus URLs reales';
-    }
-
-    // Fill modal inputs
-    const mapInputs = {
-      github: 'inputUrlGithub',
-      vercel: 'inputUrlVercel',
-      render: 'inputUrlRender',
-      swagger: 'inputUrlSwagger',
-      neon: 'inputUrlNeon',
-    };
-    Object.entries(mapInputs).forEach(([k, id]) => {
-      const input = document.getElementById(id);
-      if (input && activeLinks[k]) {
-        input.value = activeLinks[k].url;
-      }
-    });
-  }
-
-  function initLinkHandlers() {
-    renderLinks();
-
-    configModalEl?.addEventListener('hidden.bs.modal', () => {
-      const titleEl = document.getElementById('modalConfigTitle');
-      const alertEl = document.getElementById('modalLinkAlert');
-      const openContainer = document.getElementById('directOpenContainer');
-      if (titleEl) titleEl.textContent = 'Conecta tus URLs de GitHub, Vercel, Render y Neon';
-      if (alertEl) {
-        alertEl.innerHTML =
-          'Pega tus enlaces reales aquí para probarlos al instante en tu navegador (se guardan en <code class="text-gold">localStorage</code>) o edita directamente <code class="text-gold">assets/js/config.js</code> antes de subir a GitHub.';
-      }
-      openContainer?.classList.add('d-none');
-    });
-
-    document.querySelectorAll('[data-link-key]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const key = anchor.getAttribute('data-link-key');
-        const info = activeLinks[key];
-        if (!info) return;
-
-        // If placeholder URL has not been customized yet, open the helpful modal first
-        if (info.esPlaceholder && configModal) {
-          e.preventDefault();
-          const titleEl = document.getElementById('modalConfigTitle');
-          const alertEl = document.getElementById('modalLinkAlert');
-          const openContainer = document.getElementById('directOpenContainer');
-          const openBtn = document.getElementById('btnAbrirUrlActual');
-
-          if (titleEl) titleEl.textContent = `Enlace: ${info.etiqueta} (${info.proveedor})`;
-          if (alertEl) {
-            alertEl.innerHTML = `Este enlace aún usa la URL de plantilla (<code>${info.url}</code>). Pega tu enlace real de <strong>${info.proveedor}</strong> abajo o ábrelo directamente si ya corresponde.`;
-          }
-          if (openContainer && openBtn) {
-            openContainer.classList.remove('d-none');
-            openBtn.setAttribute('href', info.url);
-          }
-          configModal.show();
-        }
-      });
-    });
-
-    document.getElementById('btnGuardarUrls')?.addEventListener('click', () => {
-      const payload = {
-        github: document.getElementById('inputUrlGithub')?.value.trim(),
-        vercel: document.getElementById('inputUrlVercel')?.value.trim(),
-        render: document.getElementById('inputUrlRender')?.value.trim(),
-        swagger: document.getElementById('inputUrlSwagger')?.value.trim(),
-        neon: document.getElementById('inputUrlNeon')?.value.trim(),
-      };
-      const cleanPayload = {};
-      Object.entries(payload).forEach(([k, v]) => {
-        if (v) cleanPayload[k] = v;
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanPayload));
-      renderLinks();
-      configModal?.hide();
-      showToast('Enlaces guardados y aplicados correctamente.');
-    });
-
-    document.getElementById('btnRestablecerUrls')?.addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      renderLinks();
-      showToast('Se restablecieron las URLs de plantilla.');
-    });
-
-    document.getElementById('btnCopiarConfigJs')?.addEventListener('click', async () => {
-      const snippet = {
-        github: document.getElementById('inputUrlGithub')?.value.trim(),
-        vercel: document.getElementById('inputUrlVercel')?.value.trim(),
-        render: document.getElementById('inputUrlRender')?.value.trim(),
-        swagger: document.getElementById('inputUrlSwagger')?.value.trim(),
-        neon: document.getElementById('inputUrlNeon')?.value.trim(),
-      };
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(snippet, null, 2));
-        showToast('URLs copiadas al portapapeles para pegarlas en assets/js/config.js.');
-      } catch {
-        showToast('No se pudo copiar automáticamente; selecciona y copia desde los campos.');
+        labelEl.textContent = cleanUrl.replace(/^https?:\/\//, '');
       }
     });
   }
